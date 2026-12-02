@@ -167,3 +167,4 @@ cython_debug/
 tests/whitelist.py
 
 .idea/
+.vscode/settings.json

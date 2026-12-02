@@ -35,6 +35,7 @@ from .const_integration import (
     DAYS,
     DOMAIN,
     INDEXES,
+    LOCATION_ADDRESS,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -95,6 +96,8 @@ def format_event_data(event):
         "all_day": event.is_all_day,
         "description": clean_html(getattr(event, "body", "")),
         "location": location_name,
+        "locations": _locations(getattr(event, "locations", [])),
+        "online_meeting": _online_meeting(event),
         "categories": getattr(event, "categories", []),
         "sensitivity": sensitivity_name,
         "show_as": show_as_name,
@@ -114,10 +117,70 @@ def format_event_data(event):
             for x in attendees
         ],
         "uid": getattr(event, "object_id", None),
+        "web_link": getattr(event, "web_link", None),
     }
+    # Leave out the places and the online meeting when the event has none
+    for key in ("locations", "online_meeting"):
+        if not data[key]:
+            del data[key]
     if work_location_type:
         data["work_location_type"] = work_location_type
     return data
+
+
+def _location_address(address):
+    return {
+        key: address[graph_key]
+        for key, graph_key in LOCATION_ADDRESS.items()
+        if address.get(graph_key)
+    }
+
+
+def _location_coordinates(coordinates):
+    latitude = coordinates.get("latitude")
+    longitude = coordinates.get("longitude")
+    # A place without coordinates can come with 0, 0, which is not a real place
+    if latitude is None or longitude is None or latitude == longitude == 0:
+        return None
+    return {"latitude": latitude, "longitude": longitude}
+
+
+def _locations(locations):
+    """Get each place of the event, one item for an event in one place."""
+    return [_location(place) for place in locations or []]
+
+
+def _location(place):
+    """Get the name of a place and what MS Graph has on it, leaving out empty parts."""
+    details = {
+        "type": place.get("locationType"),
+        "address": _location_address(place.get("address", {})),
+        "coordinates": _location_coordinates(place.get("coordinates", {})),
+        "email": place.get("locationEmailAddress"),
+        "uri": place.get("locationUri"),
+    }
+    return {
+        "name": place.get("displayName", ""),
+        **{key: value for key, value in details.items() if value},
+    }
+
+
+def _online_meeting(event):
+    """Get the service of an online meeting, such as Teams, and the link to join it."""
+    if not getattr(event, "is_online_meeting", False):
+        return None
+    # MS Graph leaves onlineMeeting null until it has set the meeting up
+    online_meeting = getattr(event, "online_meeting", None)
+    join_url = (online_meeting or {}).get("joinUrl")
+    # MS Graph says unknown for a service it does not name, and O365 has no value
+    # for a service it does not know
+    provider = getattr(
+        getattr(event, "online_meeting_provider", None), "value", "unknown"
+    )
+    return {
+        "provider": None if provider == "unknown" else provider,
+        "join_url": join_url,
+    }
 
 
 def get_hass_date(obj, is_all_day):
