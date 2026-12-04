@@ -62,24 +62,50 @@ def clean_html(html):
 
 def format_event_data(event):
     """Format the event data."""
-    attendees = event.attendees._Attendees__attendees  # noqa: SLF001
+    attendees_obj = getattr(event, "attendees", None)
+    attendees = (
+        attendees_obj._Attendees__attendees  # noqa: SLF001
+        if attendees_obj is not None
+        and hasattr(attendees_obj, "_Attendees__attendees")
+        else []
+    )
+    location = getattr(event, "location", {})
+    if isinstance(location, dict):
+        location_name = location.get("displayName")
+    else:
+        location_name = location
+    sensitivity = getattr(event, "sensitivity", None)
+    sensitivity_name = (
+        sensitivity.name
+        if sensitivity is not None and hasattr(sensitivity, "name")
+        else sensitivity
+    )
+    show_as = getattr(event, "show_as", None)
+    show_as_name = show_as.name if show_as is not None and hasattr(show_as, "name") else show_as
+    organizer = getattr(event, "organizer", None)
+    organizer_address = (
+        organizer.address
+        if organizer is not None and hasattr(organizer, "address")
+        else None
+    )
+    work_location_type = getattr(event, "work_location_type", None)
     data = {
         "summary": event.subject,
         "start": get_hass_date(event.start, event.is_all_day),
         "end": get_hass_date(get_end_date(event), event.is_all_day),
         "all_day": event.is_all_day,
-        "description": clean_html(event.body),
-        "location": event.location["displayName"],
-        "locations": _locations(event.locations),
+        "description": clean_html(getattr(event, "body", "")),
+        "location": location_name,
+        "locations": _locations(getattr(event, "locations", [])),
         "online_meeting": _online_meeting(event),
-        "categories": event.categories,
-        "sensitivity": event.sensitivity.name,
-        "show_as": event.show_as.name,
+        "categories": getattr(event, "categories", []),
+        "sensitivity": sensitivity_name,
+        "show_as": show_as_name,
         "reminder": {
-            "minutes": event.remind_before_minutes,
-            "is_on": event.is_reminder_on,
+            "minutes": getattr(event, "remind_before_minutes", 0),
+            "is_on": getattr(event, "is_reminder_on", False),
         },
-        "organizer": event.organizer.address,
+        "organizer": organizer_address,
         "attendees": [
             {
                 "email": x.address,
@@ -90,13 +116,15 @@ def format_event_data(event):
             }
             for x in attendees
         ],
-        "uid": event.object_id,
-        "web_link": event.web_link,
+        "uid": getattr(event, "object_id", None),
+        "web_link": getattr(event, "web_link", None),
     }
     # Leave out the places and the online meeting when the event has none
     for key in ("locations", "online_meeting"):
         if not data[key]:
             del data[key]
+    if work_location_type:
+        data["work_location_type"] = work_location_type
     return data
 
 
@@ -139,13 +167,16 @@ def _location(place):
 
 def _online_meeting(event):
     """Get the service of an online meeting, such as Teams, and the link to join it."""
-    if not event.is_online_meeting:
+    if not getattr(event, "is_online_meeting", False):
         return None
     # MS Graph leaves onlineMeeting null until it has set the meeting up
-    join_url = (event.online_meeting or {}).get("joinUrl")
+    online_meeting = getattr(event, "online_meeting", None)
+    join_url = (online_meeting or {}).get("joinUrl")
     # MS Graph says unknown for a service it does not name, and O365 has no value
     # for a service it does not know
-    provider = getattr(event.online_meeting_provider, "value", "unknown")
+    provider = getattr(
+        getattr(event, "online_meeting_provider", None), "value", "unknown"
+    )
     return {
         "provider": None if provider == "unknown" else provider,
         "join_url": join_url,
