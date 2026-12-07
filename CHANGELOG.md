@@ -1,5 +1,34 @@
 # Changelog
 
+## v1.15.1 (2026/12/07)
+### 🐛 Fixes
+- [Move BS4 usage to outside the event loop](https://github.com/RogerSelwyn/MS365-Calendar/commit/77fb5d1e50352034354a572cdc61aad59864d820) - @RogerSelwyn
+
+### 🧰 Maintenance
+- [Minor code tidy up](https://github.com/RogerSelwyn/MS365-Calendar/commit/b05a54d06517b6b6a458d641c5c45a6782df2090) - @RogerSelwyn
+- [Update workflows](https://github.com/RogerSelwyn/MS365-Calendar/commit/71ba1ce753ce3de09e7e067626f221f432bec02e) - @RogerSelwyn
+- [Update workflows](https://github.com/RogerSelwyn/MS365-Calendar/commit/2a49131d0c298a19e2743354cb096e273fc76ec5) - @RogerSelwyn
+- [Use central renovate config](https://github.com/RogerSelwyn/MS365-Calendar/commit/493a7450882243082888e17595bb549d357a4731) - @RogerSelwyn
+
+### ⬆️ Dependencies
+- [update dependency ruff to v0.17.5 (#278)](https://github.com/RogerSelwyn/MS365-Calendar/commit/7069230487592c1cb330cbc6afa56d93a6baa6bd) - @renovate[bot]
+- [update astral-sh/setup-uv action to v10.4.0 (#281)](https://github.com/RogerSelwyn/MS365-Calendar/commit/05c7d3f13f4807cfd6c10725b12f2906fd696f22) - @renovate[bot]
+- [update dependency ruff to v0.17.6](https://github.com/RogerSelwyn/MS365-Calendar/commit/838366bbc5cb9bf3cd53cd0d2b2b05a2807a8126) - @renovate[bot]
+- [update astral-sh/setup-uv action to v10.4.1 (#282)](https://github.com/RogerSelwyn/MS365-Calendar/commit/87d17f45d80346f45fd30721612f17400ad405ce) - @renovate[bot]
+- [update astral-sh/setup-uv action to v10.4.2 (#283)](https://github.com/RogerSelwyn/MS365-Calendar/commit/2a63df937f0e723d6d1ae576b1ae55776f564329) - @renovate[bot]
+
+### 📚 Documentation
+- [Clean up CHANGELOG.md by removing unnecessary entries](https://github.com/RogerSelwyn/MS365-Calendar/commit/1b12f086b8a47a1ce2945812d0d330159da95230) - @RogerSelwyn
+
+### 🔖 Release
+- [Release v1.15.1](https://github.com/RogerSelwyn/MS365-Calendar/commit/2ac751b623c83cd423076a8c07a71f00b6a80e93) - @RogerSelwyn
+
+### Other
+- [fix Stop recurrence_time_zone defaulting to UTC](https://github.com/RogerSelwyn/MS365-Calendar/commit/f5682271dbe62cd0c053627eae9d2ab70ac9482f) - @RogerSelwyn
+
+
+
+
 ## v1.15.0 (2026/11/11)
 ### ✨ Enhancements
 - [Add location details and online meetings to the event data](https://github.com/RogerSelwyn/MS365-Calendar/pull/269) - @buhito81
