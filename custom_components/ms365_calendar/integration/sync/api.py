@@ -21,7 +21,7 @@ from ..filemgmt_integration import (
     async_check_for_deleted_calendars,
     async_update_calendar_file,
 )
-from ..utils_integration import add_call_data_to_event
+from ..utils_integration import add_call_data_to_event, async_clean_html
 from .store import CalendarStore
 from .timeline import MS365Timeline, calendar_timeline
 
@@ -103,7 +103,11 @@ class MS365CalendarService:
 
     async def async_get_event(self, event_id: str) -> Event:
         """Get specific event."""
-        return await self.hass.async_add_executor_job(self.calendar.get_event, event_id)
+        event = await self.hass.async_add_executor_job(
+            self.calendar.get_event, event_id
+        )
+        event.clean_body = await async_clean_html(self.hass, event.body)
+        return event
 
     async def async_list_events(self, start_date, end_date):
         """Get the events for the calendar."""
@@ -159,6 +163,7 @@ class MS365CalendarService:
     async def async_create_event(self, subject, start, end, **kwargs) -> Event:
         """Add a new event to calendar."""
         event = self.calendar.new_event()
+        event.clean_body = await async_clean_html(self.hass, event.body)
         event = add_call_data_to_event(event, subject, start, end, **kwargs)
         await self.hass.async_add_executor_job(event.save)
         return event

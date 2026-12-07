@@ -61,7 +61,6 @@ from .schema_integration import (
 )
 from .utils_integration import (
     build_calendar_unique_id,
-    clean_html,
     format_event_data,
     get_end_date,
     get_hass_date,
@@ -255,7 +254,7 @@ class MS365CalendarEntity(MS365Entity, CalendarEntity):
             get_hass_date(vevent.start, vevent.is_all_day),
             get_hass_date(get_end_date(vevent), vevent.is_all_day),
             vevent.subject,
-            clean_html(vevent.body),
+            vevent.clean_body,
             vevent.location["displayName"],
             uid=vevent.object_id,
         )

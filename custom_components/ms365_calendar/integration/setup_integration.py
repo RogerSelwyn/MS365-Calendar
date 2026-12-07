@@ -130,6 +130,7 @@ async def _async_setup_coordinators(
                 if await api.async_calendar_init():
                     unique_id = f"{entity.get(CONF_DEVICE_ID)}_{cal_id}"
                     sync_manager = MS365CalendarEventSyncManager(
+                        hass,
                         api,
                         cal_id,
                         store=ScopedCalendarStore(local_store, unique_id),
