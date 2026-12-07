@@ -3,7 +3,8 @@
 ## v1.15.1 (2026/12/07)
 ### 🐛 Fixes
 - [Move BS4 usage to outside the event loop](https://github.com/RogerSelwyn/MS365-Calendar/commit/77fb5d1e50352034354a572cdc61aad59864d820) - @RogerSelwyn
-
+- [Stop recurrence_time_zone defaulting to UTC](https://github.com/RogerSelwyn/MS365-Calendar/commit/f5682271dbe62cd0c053627eae9d2ab70ac9482f) - @RogerSelwyn
+- 
 ### 🧰 Maintenance
 - [Minor code tidy up](https://github.com/RogerSelwyn/MS365-Calendar/commit/b05a54d06517b6b6a458d641c5c45a6782df2090) - @RogerSelwyn
 - [Update workflows](https://github.com/RogerSelwyn/MS365-Calendar/commit/71ba1ce753ce3de09e7e067626f221f432bec02e) - @RogerSelwyn
@@ -22,10 +23,6 @@
 
 ### 🔖 Release
 - [Release v1.15.1](https://github.com/RogerSelwyn/MS365-Calendar/commit/2ac751b623c83cd423076a8c07a71f00b6a80e93) - @RogerSelwyn
-
-### Other
-- [fix Stop recurrence_time_zone defaulting to UTC](https://github.com/RogerSelwyn/MS365-Calendar/commit/f5682271dbe62cd0c053627eae9d2ab70ac9482f) - @RogerSelwyn
-
 
 
 
