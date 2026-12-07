@@ -295,6 +295,8 @@ def _rrule_processing(event, rrule):
     if rules["FREQ"] == "DAILY":
         event.recurrence.set_daily(interval, **kwargs)
 
+    event.recurrence.recurrence_time_zone = None
+
 
 def _process_byday(byday):
     days = []
