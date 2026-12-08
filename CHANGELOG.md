@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.16.0 (2026/12/08)
+### ✨ Enhancements
+- [Add public client auth method](https://github.com/RogerSelwyn/MS365-Calendar/commit/f835e932576f3204f4d7647bb179976debd5cefd) - @RogerSelwyn
+
+### 🔖 Release
+- [Release v1.16.0](https://github.com/RogerSelwyn/MS365-Calendar/commit/597d8e26a6d29495a7fe0c245e1699de0f134d41) - @RogerSelwyn
+
+
+
+
 ## v1.15.1 (2026/12/07)
 ### 🐛 Fixes
 - [Move BS4 usage to outside the event loop](https://github.com/RogerSelwyn/MS365-Calendar/commit/77fb5d1e50352034354a572cdc61aad59864d820) - @RogerSelwyn
