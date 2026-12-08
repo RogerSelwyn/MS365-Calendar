@@ -16,6 +16,7 @@ from .const import (
     CONF_CLIENT_SECRET_VARIABLE,
     CONF_ENTITY_NAME,
     CONF_ENVIRONMENT_SECRET,
+    CONF_PUBLIC_AUTH,
     CONF_TENANT_ID,
     CONF_URL,
     MS365_CLIENT_SECRET,
@@ -25,14 +26,26 @@ from .const import (
 CONFIG_SCHEMA = {
     probatio.Required(CONF_ENTITY_NAME): probatio.All(cv.string, probatio.Strip),
     probatio.Required(CONF_CLIENT_ID): probatio.All(cv.string, probatio.Strip),
-    probatio.Required(CONF_ENVIRONMENT_SECRET, default=False): BooleanSelector(),
+    probatio.Required(CONF_PUBLIC_AUTH, default=False): BooleanSelector(),
     data_entry_flow.Required(
-        CONF_CLIENT_SECRET, visible={"field": CONF_ENVIRONMENT_SECRET, "value": False}
+        CONF_ENVIRONMENT_SECRET,
+        default=False,
+        visible=[{"field": CONF_PUBLIC_AUTH, "value": False}],
+    ): BooleanSelector(),
+    data_entry_flow.Required(
+        CONF_CLIENT_SECRET,
+        visible=[
+            {"field": CONF_ENVIRONMENT_SECRET, "value": False},
+            {"field": CONF_PUBLIC_AUTH, "value": False},
+        ],
     ): probatio.All(cv.string, probatio.Strip),
     data_entry_flow.Required(
         CONF_CLIENT_SECRET_VARIABLE,
         default=MS365_CLIENT_SECRET,
-        visible={"field": CONF_ENVIRONMENT_SECRET, "value": True},
+        visible=[
+            {"field": CONF_ENVIRONMENT_SECRET, "value": True},
+            {"field": CONF_PUBLIC_AUTH, "value": False},
+        ],
     ): probatio.All(cv.string, probatio.Strip),
     probatio.Optional(CONF_ALT_AUTH_METHOD, default=False): BooleanSelector(),
     probatio.Required(CONF_API_OPTIONS): section(

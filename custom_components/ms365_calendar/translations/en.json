@@ -22,7 +22,8 @@
       "user": {
         "data": {
           "entity_name": "Uniquely identifying name for the entities",
-          "environment_secret": "Use client secret from environment (default False)",
+          "public_auth": "Use public auth workflow",
+          "environment_secret": "Use client secret from environment",
           "client_id": "Client ID",
           "client_secret": "Client Secret",
           "client_sec_environment_variable": "Client Secret environment variable",

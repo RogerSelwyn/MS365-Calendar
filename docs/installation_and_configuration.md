@@ -12,6 +12,7 @@ Key | Type | Required | Description
 -- | -- | -- | --
 `entity_name` | `string` | `True` | Uniquely identifying name for the account. Calendars entity names will be prefixed with this. `calendar.{entity_name}_(device_id)`. Do not use email address or spaces.
 `client_id` | `string` | `True` | Client ID from your Entra ID App Registration.
+`public_auth` | `boolean` | `True` | If True (**default is False**) uses the MS 'public client' flow. Please read MS365 Home Assistant [Prerequisites](https://rogerselwyn.github.io/MS365-HomeAssistant/prerequisites.html) for more details.
 `environment_secret` | `boolean` | `True` | If True (**default is False**) uses client secret from environment variable defined by `client_sec_variable`. If False uses client secret entered by config dialogue.
 `client_secret` | `string` | `True` | Client Secret from your Entra ID App Registration. Used if `environment_secret` is False.
 `client_sec_variable` | `string` | `True` | Defines the environment variable the client secret is stored in. Used if `environment_secret` is True.

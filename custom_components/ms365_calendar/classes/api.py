@@ -13,6 +13,7 @@ from O365.connection import Connection, MSGraphProtocol
 
 from ..const import (
     CONF_ENTITY_NAME,
+    CONF_PUBLIC_AUTH,
     CONST_UTC_TIMEZONE,
     COUNTRY_URLS,
     DEFAULT_TENANT_ID,
@@ -83,12 +84,14 @@ class MS365Account:
         self._perms = perms
         self.account = None
         self.is_authenticated = False
+        self._public_auth = entry_data.get(CONF_PUBLIC_AUTH)
 
     def try_authentication(self, credentials, main_resource, entity_name):
         """Try authenticating to O365."""
         _LOGGER.debug("Setup account")
         self.account = None
         self.is_authenticated = False
+        auth_flow_type = "public" if self._public_auth else "authorization"
         try:
             protocol = MS365Protocol(self._country)
             self.account = MS365CustomAccount(
@@ -99,6 +102,7 @@ class MS365Account:
                 token_backend=self._perms.ha_token_backend.token_backend,
                 timezone=CONST_UTC_TIMEZONE,
                 main_resource=main_resource,
+                auth_flow_type=auth_flow_type,
             )
             self.is_authenticated = self.account.is_authenticated
 

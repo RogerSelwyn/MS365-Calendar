@@ -30,6 +30,7 @@ CONF_ENABLE_UPDATE = "enable_update"
 CONF_ENTITY_KEY = "entity_key"
 CONF_ENTITY_TYPE = "entity_type"
 CONF_FAILED_PERMISSIONS = "failed_permissions"
+CONF_PUBLIC_AUTH = "public_auth"
 CONF_SHARED_MAILBOX = "shared_mailbox"
 CONF_URL = "url"
 

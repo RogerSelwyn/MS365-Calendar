@@ -13,6 +13,7 @@ from ..const import (
     CONF_CLIENT_SECRET,
     CONF_CLIENT_SECRET_VARIABLE,
     CONF_ENVIRONMENT_SECRET,
+    CONF_PUBLIC_AUTH,
     CONF_TENANT_ID,
     DEFAULT_TENANT_ID,
     PERSONAL_ACCOUNT_TENANTID,
@@ -54,6 +55,9 @@ def create_issue_id(error, entry_id):
 def get_credentials(config):
     """Return the configured client credentials."""
     error = False
+    if config.get(CONF_PUBLIC_AUTH):
+        return (config.get(CONF_CLIENT_ID)), error
+
     client_secret = config.get(CONF_CLIENT_SECRET)
     if config.get(CONF_ENVIRONMENT_SECRET):
         environ_var = config.get(CONF_CLIENT_SECRET_VARIABLE)

@@ -1,6 +1,8 @@
 # pylint: disable=line-too-long, unused-argument
 """Test the config flow."""
 
+from unittest.mock import patch
+
 from aiohttp import web_response
 import pytest
 from pytest_homeassistant.typing import ClientSessionGenerator
@@ -16,15 +18,18 @@ from .const import (
     ALT_CONFIG_ENTRY,
     BASE_CONFIG_ENTRY,
     CLIENT_ID,
+    CLIENT_SECRET,
     COUNTRY_CONFIG_ENTRY,
     ENTITY_NAME,
     ENV_CONFIG_ENTRY,
+    PUBLIC_CONFIG_ENTRY,
     TOKEN_PARAMS,
     TOKEN_URL_ASSERT,
     TOKEN_URL_CN21V_ASSERT,
 )
 from .helpers.mock_config_entry import MS365MockConfigEntry, config_entry_setup
 from .helpers.utils import build_token_url, mock_call, mock_cn21v_token, mock_token, token_setup
+from .integration import INTEGRATION, api
 from .integration.const_integration import (
     AUTH_CALLBACK_PATH_ALT,
     AUTH_CALLBACK_PATH_DEFAULT,
@@ -34,6 +39,8 @@ from .integration.const_integration import (
     URL,
 )
 from .integration.helpers_integration.mocks import MS365MOCKS
+
+API = f"{INTEGRATION}.classes.api"
 
 
 async def test_default_flow(
@@ -610,3 +617,65 @@ async def test_environment_secret_empty(
     assert "errors" in result
     assert "environment_secret" in result["errors"]
     assert result["errors"]["environment_secret"] == "environment_variable_empty"
+
+
+async def test_authorization_auth(
+    hass: HomeAssistant,
+    hass_client: ClientSessionGenerator,
+    requests_mock: Mocker,
+) -> None:
+    """Test the config_flow authorization auth."""
+    mock_token(requests_mock, BASE_TOKEN_PERMS)
+    MS365MOCKS.standard_mocks(requests_mock)
+
+    with patch(f"{API}.MS365CustomAccount", wraps=api.MS365CustomAccount) as mock_custom_account:
+        result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
+
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"],
+            user_input=BASE_CONFIG_ENTRY,
+        )
+
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"],
+            user_input={
+                "url": build_token_url(result, AUTH_CALLBACK_PATH_DEFAULT),
+            },
+        )
+
+        assert result["type"] is FlowResultType.CREATE_ENTRY
+        assert "result" in result
+        assert result["result"].state.value == "loaded"
+        assert mock_custom_account.call_args[0][0] == (CLIENT_ID, CLIENT_SECRET)
+        assert mock_custom_account.call_args[1]["auth_flow_type"] == "authorization"
+
+
+async def test_public_auth(
+    hass: HomeAssistant,
+    hass_client: ClientSessionGenerator,
+    requests_mock: Mocker,
+) -> None:
+    """Test the config_flow using public auth."""
+    mock_token(requests_mock, BASE_TOKEN_PERMS)
+    MS365MOCKS.standard_mocks(requests_mock)
+
+    with patch(f"{API}.MS365CustomAccount", wraps=api.MS365CustomAccount) as mock_custom_account:
+        result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
+
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"],
+            user_input=PUBLIC_CONFIG_ENTRY,
+        )
+
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"],
+            user_input={
+                "url": build_token_url(result, AUTH_CALLBACK_PATH_DEFAULT),
+            },
+        )
+
+        assert result["type"] is FlowResultType.CREATE_ENTRY
+        assert "result" in result
+        assert result["result"].state.value == "loaded"
+        assert mock_custom_account.call_args[0][0] == CLIENT_ID
+        assert mock_custom_account.call_args[1]["auth_flow_type"] == "public"

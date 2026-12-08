@@ -39,4 +39,5 @@ BASE_CONFIG_ENTRY = config_entry_setup(ROOT_CONFIG_ENTRY, base_attributes=BASE_C
 ALT_CONFIG_ENTRY = config_entry_setup(BASE_CONFIG_ENTRY, base_attributes={"alt_auth_method": True})
 COUNTRY_CONFIG_ENTRY = config_entry_setup(BASE_CONFIG_ENTRY, api_option_attributes={"country": "21Vianet (China)"})
 ENV_CONFIG_ENTRY = config_entry_setup(BASE_CONFIG_ENTRY, base_attributes={"environment_secret": True})
+PUBLIC_CONFIG_ENTRY = config_entry_setup(BASE_CONFIG_ENTRY, base_attributes={"public_auth": True})
 RECONFIGURE_CONFIG_ENTRY = config_entry_setup(BASE_CONFIG_ENTRY, delete_attributes=["entity_name"])

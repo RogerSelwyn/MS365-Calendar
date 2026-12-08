@@ -43,6 +43,7 @@ from .const import (
     CONF_ENTITY_NAME,
     CONF_ENVIRONMENT_SECRET,
     CONF_FAILED_PERMISSIONS,
+    CONF_PUBLIC_AUTH,
     CONF_SHARED_MAILBOX,
     CONF_TENANT_ID,
     CONF_URL,
@@ -353,23 +354,34 @@ class MS365ConfigFlow(ConfigFlow, domain=DOMAIN):
                 CONF_CLIENT_ID, default=entry_data[CONF_CLIENT_ID]
             ): probatio.All(cv.string, probatio.Strip),
             probatio.Required(
+                CONF_PUBLIC_AUTH, default=entry_data.get(CONF_PUBLIC_AUTH, False)
+            ): BooleanSelector(),
+            data_entry_flow.Required(
                 CONF_ENVIRONMENT_SECRET,
                 default=entry_data.get(CONF_ENVIRONMENT_SECRET, False),
+                visible=[{"field": CONF_PUBLIC_AUTH, "value": False}],
             ): BooleanSelector(),
             data_entry_flow.Required(
                 CONF_CLIENT_SECRET,
                 default=entry_data.get(CONF_CLIENT_SECRET),
-                visible={"field": CONF_ENVIRONMENT_SECRET, "value": False},
+                visible=[
+                    {"field": CONF_ENVIRONMENT_SECRET, "value": False},
+                    {"field": CONF_PUBLIC_AUTH, "value": False},
+                ],
             ): probatio.All(cv.string, probatio.Strip),
             data_entry_flow.Required(
                 CONF_CLIENT_SECRET_VARIABLE,
                 default=entry_data.get(
                     CONF_CLIENT_SECRET_VARIABLE, MS365_CLIENT_SECRET
                 ),
-                visible={"field": CONF_ENVIRONMENT_SECRET, "value": True},
+                visible=[
+                    {"field": CONF_ENVIRONMENT_SECRET, "value": True},
+                    {"field": CONF_PUBLIC_AUTH, "value": False},
+                ],
             ): probatio.All(cv.string, probatio.Strip),
             probatio.Optional(
-                CONF_ALT_AUTH_METHOD, default=entry_data[CONF_ALT_AUTH_METHOD]
+                CONF_ALT_AUTH_METHOD,
+                default=entry_data[CONF_ALT_AUTH_METHOD],
             ): BooleanSelector(),
             probatio.Required(CONF_API_OPTIONS): section(
                 probatio.Schema(
