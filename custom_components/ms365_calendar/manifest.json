@@ -4,6 +4,7 @@
   "categories": ["productivity_information.calendars_todos"],
   "codeowners": ["@RogerSelwyn"],
   "config_flow": true,
+  "connectivity": ["cloud"],
   "dependencies": ["http"],
   "documentation": "https://github.com/RogerSelwyn/MS365-Calendar",
   "iot_class": "cloud_polling",
