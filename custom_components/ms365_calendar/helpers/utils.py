@@ -70,10 +70,10 @@ def get_credentials(config):
     return (config.get(CONF_CLIENT_ID), client_secret), error
 
 
-async def async_check_personal_account(hass: HomeAssistant, coordinator):
+async def async_check_personal_account(hass: HomeAssistant, user_account):
     """Check if account is a personal account."""
     account = await hass.async_add_executor_job(
-        coordinator.account.connection.token_backend.get_account
+        user_account.connection.token_backend.get_account
     )
 
     tenant_id = account["home_account_id"].removeprefix(

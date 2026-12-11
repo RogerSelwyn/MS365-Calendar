@@ -31,6 +31,7 @@ async def test_full_init(
     base_config_entry.add_to_hass(hass)
     await hass.config_entries.async_setup(base_config_entry.entry_id)
     assert hasattr(base_config_entry.runtime_data, "options")
+    assert base_config_entry.runtime_data.personal_account is False
 
     entities = er.async_entries_for_config_entry(entity_registry, base_config_entry.entry_id)
     assert len(entities) == FULL_INIT_ENTITY_NO

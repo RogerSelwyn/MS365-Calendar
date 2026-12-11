@@ -43,6 +43,12 @@ from .integration.helpers_integration.mocks import MS365MOCKS
 API = f"{INTEGRATION}.classes.api"
 
 
+@pytest.fixture(autouse=True)
+def patch_get_account(set_home_account_id):
+    """Set the home id to enable check for personal account."""
+    return
+
+
 async def test_default_flow(
     hass: HomeAssistant,
     requests_mock: Mocker,

@@ -19,6 +19,12 @@ from .integration.const_integration import AUTH_CALLBACK_PATH_DEFAULT, BASE_TOKE
 from .integration.helpers_integration.mocks import MS365MOCKS
 
 
+@pytest.fixture(autouse=True)
+def patch_get_account(set_home_account_id):
+    """Set the home id to enable check for personal account."""
+    return
+
+
 async def test_reconfigure_flow(
     hass: HomeAssistant,
     requests_mock: Mocker,

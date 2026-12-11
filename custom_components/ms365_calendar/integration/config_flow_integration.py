@@ -47,6 +47,7 @@ from .utils_integration import async_delete_calendar
 
 INTEGRATION_CONFIG_VERSION = 2
 INTEGRATION_CONFIG_MINOR_VERSION = 0
+INTEGRATION_PERSONAL_ACCOUNT_SUPPORTED = True
 
 
 def integration_reconfigure_schema(entry_data):

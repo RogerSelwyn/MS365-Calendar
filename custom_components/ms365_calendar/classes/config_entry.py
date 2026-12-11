@@ -18,3 +18,4 @@ class MS365Data:
     coordinator: any
     sensors: any
     options: MappingProxyType[str, Any]
+    personal_account: any

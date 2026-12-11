@@ -60,6 +60,7 @@ ERROR_INVALID_TENANT = (
     "Authorization url could not be created, check the tenant ID - %s"
 )
 ERROR_INVALID_URL = "Returned url could not be used to request a token - %s"
+ERROR_PERSONAL_ACCOUNT = "Personal accounts are not supported for this integration"
 SECRET_EXPIRED = (
     "Client Secret expired for account: %s. "
     "Create new Client Secret in Entra ID App Registration."

@@ -3,6 +3,7 @@
 
 from enum import Enum
 
+import pytest
 from requests_mock import Mocker
 
 from homeassistant import config_entries
@@ -86,9 +87,15 @@ def _mock_tenant_urls(requests_mock, scope):
     mock_call(requests_mock, TenantURL.OPENID, "openid", tenant_id=TENANT_ID)
 
 
+@pytest.mark.parametrize(
+    "set_home_account_id",
+    [{"tenant_id": TENANT_ID}],
+    indirect=True,
+)
 async def test_flow_with_tenant_id(
     hass: HomeAssistant,
     requests_mock: Mocker,
+    set_home_account_id,
 ) -> None:
     """Test config flow passes tenant_id through to the auth URL."""
     _mock_tenant_urls(requests_mock, BASE_TOKEN_PERMS)
@@ -194,9 +201,15 @@ async def test_reconfigure_preserves_tenant_id(
 # --- CN21V (China cloud) integration tests ---
 
 
+@pytest.mark.parametrize(
+    "set_home_account_id",
+    [{"tenant_id": TENANT_ID}],
+    indirect=True,
+)
 async def test_flow_cn21v_with_tenant_id(
     hass: HomeAssistant,
     requests_mock: Mocker,
+    set_home_account_id,
 ) -> None:
     """Test config flow with CN21V country uses tenant-specific authority URL."""
     # Mock tenant-specific openid discovery

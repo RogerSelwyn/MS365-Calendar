@@ -22,7 +22,11 @@ from .const import (
     TOKEN_FILE_EXPIRED,
     TOKEN_FILE_MISSING,
 )
-from .helpers.utils import create_issue_id, get_credentials
+from .helpers.utils import (
+    async_check_personal_account,
+    create_issue_id,
+    get_credentials,
+)
 from .integration import setup_integration
 from .integration.const_integration import DOMAIN, PLATFORMS
 from .integration.permissions_integration import Permissions
@@ -83,6 +87,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: MS365ConfigEntry) -> Non
         coordinator,
         sensors,
         entry.options,
+        await async_check_personal_account(hass, ha_account.account),
     )
     await hass.config_entries.async_forward_entry_setups(entry, platforms)
     if hasattr(setup_integration, "async_extra_platform_setup"):

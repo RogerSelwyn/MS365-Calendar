@@ -9,6 +9,7 @@ import pytest
 from requests_mock import Mocker
 
 from homeassistant.core import HomeAssistant
+from O365.utils.token import BaseTokenBackend
 
 from .const import BASE_CONFIG_ENTRY, ENTITY_NAME, LEGACY_TOKEN, TOKEN_LOCATION
 from .helpers.mock_config_entry import MS365MockConfigEntry, config_entry_setup
@@ -177,3 +178,18 @@ async def setup_update_integration(
 
     await hass.config_entries.async_setup(base_config_entry.entry_id)
     await hass.async_block_till_done()
+
+
+@pytest.fixture
+def set_home_account_id(request):
+    """Set the home id to enable check for personal account."""
+    user_id = "fake-user-id"
+    tenant_id = "fake-home-id"
+    if hasattr(request, "param") and "tenant_id" in request.param:
+        tenant_id = request.param["tenant_id"]
+    with patch.object(
+        BaseTokenBackend,
+        "get_account",
+        return_value={"home_account_id": f"{user_id}.{tenant_id}", "local_account_id": user_id},
+    ):
+        yield
