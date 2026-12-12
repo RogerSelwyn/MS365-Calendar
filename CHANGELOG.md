@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.16.1 (2026/12/12)
+### 🧰 Maintenance
+- [Add connectivity method](https://github.com/RogerSelwyn/MS365-Calendar/commit/ab6eaf180847bbd6f5503a39fa3add39e02c6306) - @RogerSelwyn
+- [Add further support for personal account checking](https://github.com/RogerSelwyn/MS365-Calendar/commit/58e3dd9ea43f74772417f08f29b5f8aade0a3674) - @RogerSelwyn
+
+### 📚 Documentation
+- [Exclude install instructions from marketplace readme](https://github.com/RogerSelwyn/MS365-Calendar/commit/df63dc44b84fc620e6a45da081a10c4927a6ee34) - @RogerSelwyn
+
+### 🔖 Release
+- [Release v1.16.1](https://github.com/RogerSelwyn/MS365-Calendar/commit/cbcf48a10cc6e16326b88406100b90c9b9514004) - @RogerSelwyn
+
+
+
+
 ## v1.16.0 (2026/12/08)
 ### ✨ Enhancements
 - [Add public client auth method](https://github.com/RogerSelwyn/MS365-Calendar/commit/f835e932576f3204f4d7647bb179976debd5cefd) - @RogerSelwyn
