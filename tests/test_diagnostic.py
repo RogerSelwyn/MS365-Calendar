@@ -1,16 +1,12 @@
 # pylint: disable=unused-argument, line-too-long
 """Test the diagnostics."""
 
-import pytest
-from requests_mock import Mocker
-
 from homeassistant.core import HomeAssistant
 
 from .const import BASE_CONFIG_ENTRY, ENTITY_NAME, ENVIRONMENT_OPTIONS
 from .helpers.mock_config_entry import MS365MockConfigEntry, config_entry_setup
 from .integration import async_get_config_entry_diagnostics
 from .integration.const_integration import DIAGNOSTIC_GRANTED_PERMISSIONS, DIAGNOSTIC_REQUESTED_PERMISSIONS, DOMAIN
-from .integration.helpers_integration.mocks import MS365MOCKS
 
 
 async def test_diagnostics(
