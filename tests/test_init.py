@@ -191,6 +191,28 @@ async def test_remove_entry_clears_repair_issue(
 
 
 @pytest.mark.parametrize("base_config_entry", [ENVIRONMENT_OPTIONS], indirect=True)
+async def test_environment_variable(
+    hass: HomeAssistant,
+    base_config_entry: MS365MockConfigEntry,
+    base_token,
+    requests_mock: Mocker,
+    monkeypatch: pytest.MonkeyPatch,
+    entity_registry: er.EntityRegistry,
+):
+    """Test full MS365 initialisation."""
+    MS365MOCKS.standard_mocks(requests_mock)
+    monkeypatch.setenv("MS365_CLIENT_SECRET", "environment-secret")
+
+    base_config_entry.add_to_hass(hass)
+    await hass.config_entries.async_setup(base_config_entry.entry_id)
+
+    await hass.async_block_till_done()
+
+    entities = er.async_entries_for_config_entry(entity_registry, base_config_entry.entry_id)
+    assert len(entities) == FULL_INIT_ENTITY_NO
+
+
+@pytest.mark.parametrize("base_config_entry", [ENVIRONMENT_OPTIONS], indirect=True)
 async def test_environment_variable_empty(
     hass: HomeAssistant,
     base_config_entry: MS365MockConfigEntry,
