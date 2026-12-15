@@ -8,6 +8,10 @@ body:
       value: |
         Please complete this form as fully as possible. The more information you supply, the more likely it will be understood and acted upon.
 
+        Before you submit an AI written feature request, please consider whether it would be more appropriate to submut a PR that implements the feature. All feature requests and PRs are reviewed manually for suitability, 
+        and unfortunately this means that with limited time available not all requests can be accomodated. Consider whether an edge case request is meaningful to implement, or whether the professionally written tools 
+        (such as Microsoft Outlook) will provide the capabilities for occasionally used requirements.
+
   - type: textarea
     attributes:
       label: Is your feature request related to a problem?
